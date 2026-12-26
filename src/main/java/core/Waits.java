@@ -32,6 +32,11 @@ public class Waits {
         }
     }
 
+    //Дожидается, пока условие станет истинным
+    public boolean untilTrue(java.util.function.Supplier<Boolean> condition) {
+        return wait.until(d -> condition.get());
+    }
+
     //Ожидание элемента с текстом по совпадению (contains)
     public WebElement visibleWithText(By locator, String text) {
         String needle = text.trim().toLowerCase();

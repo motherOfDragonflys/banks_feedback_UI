@@ -11,9 +11,9 @@ import java.util.Collection;
 import java.util.stream.Collectors;
 
 @RunWith(Parameterized.class)
-public class ReviewsGradeFilterTest extends BaseReviewsTest {
+public class ReviewsGradeFilterParameterizedTest extends BaseReviewsTest {
 
-    public ReviewsGradeFilterTest(ReviewGrade grade) {
+    public ReviewsGradeFilterParameterizedTest(ReviewGrade grade) {
         this.grade = grade;
     }
     private final ReviewGrade grade;
@@ -32,6 +32,17 @@ public class ReviewsGradeFilterTest extends BaseReviewsTest {
         assertThat(reviewsPage.getGradeAppliedValue(grade.getLabel()))
                 .as("Фильтр не применился для оценки \"%s\"", grade.getLabel())
                 .isEqualTo(grade.getLabel());
+    }
+
+    @Test
+    public void acceptGradeInFeedBack() {
+        reviewsPage.selectGrade(grade);
+
+        String actualCode = reviewsPage.getFirstResponseGradeCode(grade);
+        assertThat(grade.matches(actualCode))
+                .as("Первый отзыв не соответствует фильтру \"%s\": его оценка — \"%s\"",
+                        grade.getLabel(), actualCode)
+                .isTrue();
     }
 
 }
