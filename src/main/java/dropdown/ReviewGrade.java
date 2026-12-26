@@ -19,6 +19,16 @@ public enum ReviewGrade implements DropdownOption {
         this.label = label;
     }
 
+    public boolean matches(String code) {
+        switch (this) {
+            case ANY_GRADE:      return true;
+            case NO_GRADE:       return code.isEmpty();
+            case POSITIVE_GRADE: return code.equals("4") || code.equals("5");
+            case NEGATIVE_GRADE: return code.equals("1") || code.equals("2");
+            default:             return code.equals(label);
+        }
+    }
+
     @Override
     public String getLabel() {
         return label;

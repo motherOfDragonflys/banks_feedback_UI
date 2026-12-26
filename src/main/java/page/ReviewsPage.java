@@ -23,6 +23,10 @@ public final class ReviewsPage extends BasePage {
     );
     private static final By GRADE_OPTIONS = By.xpath(
             "//div[./input[@data-test='mobile-filter-grade']]//ul/li");
+    //Первый отзыв в списке — его числовая оценка лежит в атрибуте data-test-grade
+    private static final By FIRST_RESPONSE = By.xpath(
+            "(//div[@data-test='responses__response'])[1]"
+    );
 
     //Отзывы
     private static final By RESPONSE_DROPDOWN = By.xpath(
@@ -85,6 +89,18 @@ public final class ReviewsPage extends BasePage {
     public String getGradeAppliedValue (String expectedGrade) {
         return wait.visibleWithText(GRADE_APPLIED, expectedGrade).getText().trim();
     }
+
+    //Ждёт, пока первый отзыв перерисуется под фильтр, и возвращает его оценку
+    public String getFirstResponseGradeCode(ReviewGrade grade) {
+        String[] code = {""};
+        wait.untilTrue(() -> {
+            String value = wait.visible(FIRST_RESPONSE).getAttribute("data-test-grade");
+            code[0] = value == null ? "" : value;
+            return grade.matches(code[0]);
+        });
+        return code[0];
+    }
+
 
     public void selectResponse (String response) {
         selectDropdownValue(RESPONSE_DROPDOWN, RESPONSE_OPTIONS,response);
